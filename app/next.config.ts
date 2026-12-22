@@ -2,6 +2,7 @@ import { withSentryConfig } from '@sentry/nextjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { NextConfig } from 'next';
+import { getRedirects } from './src/sanity/redirects';
 
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
@@ -19,6 +20,10 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Managed in the studio under Redirects. Read once per build, so publishing
+  // one needs a deploy — see the README. A failed fetch fails the build rather
+  // than silently shipping without the redirects.
+  redirects: getRedirects,
 };
 
 // No DSN, no Sentry: the build plugin is skipped entirely, so nothing is

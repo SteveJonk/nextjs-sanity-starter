@@ -44,6 +44,7 @@ export const structure: StructureResolver = (S) =>
       S.divider(),
       S.documentTypeListItem('page').title('Pages'),
       S.documentTypeListItem('faq').title('FAQs'),
+      S.documentTypeListItem('redirect').title('Redirects'),
       S.divider(),
       // Not a document type but a panel of its own: Sanity's asset browser only
       // opens from a field on a document, so without this the media library as
@@ -73,6 +74,6 @@ export const structure: StructureResolver = (S) =>
       S.divider(),
       ...S.documentTypeListItems().filter(
         (item) =>
-          item.getId() && !['page', 'faq', 'form', ...SINGLETONS].includes(item.getId()!),
+          item.getId() && !['page', 'faq', 'redirect', 'form', ...SINGLETONS].includes(item.getId()!),
       ),
     ])

@@ -352,6 +352,17 @@ export type Seo = {
   noIndex?: boolean;
 };
 
+export type Redirect = {
+  _id: string;
+  _type: "redirect";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  source: string;
+  destination: string;
+  statusCode: 301 | 302 | 307 | 308;
+};
+
 export type FormGeneralSettings = {
   _id: string;
   _type: "formGeneralSettings";
@@ -694,6 +705,7 @@ export type AllSanitySchemaTypes =
   | Cta
   | Link
   | Seo
+  | Redirect
   | FormGeneralSettings
   | SanityImageCrop
   | SanityImageHotspot
@@ -1354,6 +1366,15 @@ export type FORM_SETTINGS_QUERY_RESULT = {
   } | null;
 } | null;
 
+// Source: ../app/src/sanity/queries.ts
+// Variable: REDIRECTS_QUERY
+// Query: *[_type == "redirect" && defined(source) && defined(destination)]{    source,    destination,    "statusCode": coalesce(statusCode, 301)  }
+export type REDIRECTS_QUERY_RESULT = Array<{
+  source: string;
+  destination: string;
+  statusCode: 301 | 302 | 307 | 308;
+}>;
+
 // Query TypeMap
 import "@sanity/client";
 declare module "@sanity/client" {
@@ -1365,5 +1386,6 @@ declare module "@sanity/client" {
     '\n  *[_id == "footer"][0]{\n    linkGroups[]{\n      title,\n      links[]{\n  ...,\n  internalLink->{\n    "slug": slug.current\n  }\n}\n    },\n    copyright\n  }\n': FOOTER_QUERY_RESULT;
     '\n  *[_id == $formId && _type == "form"][0]{\n    _id,\n    title,\n    mailRecipients,\n    mailSubject,\n    mailMessage,\n    sendCopyToSubmitter,\n    copySubject,\n    copyMessage,\n    "fields": select(\n      mode == "steps" => steps[].fields[]{label, name, type, isRequired},\n      fields[]{label, name, type, isRequired}\n    )\n  }\n': FORM_QUERY_RESULT;
     '\n  *[_type == "formGeneralSettings"][0]{\n    adminEmail,\n    fromEmail,\n    fromName,\n    mailLogo,\n    primaryColor,\n    textColor,\n    mailProvider,\n    mailjetApiKey,\n    mailjetApiSecret,\n    resendApiKey,\n    smtpHost,\n    smtpPort,\n    smtpSecurity,\n    smtpUser,\n    smtpPassword,\n    confirmationSubject,\n    confirmationMessage,\n    "captchaProvider": coalesce(captchaProvider, select(recaptchaEnabled => "recaptcha", "none")),\n    recaptchaSecretKey,\n    turnstileSecretKey,\n    formText\n  }\n': FORM_SETTINGS_QUERY_RESULT;
+    '\n  *[_type == "redirect" && defined(source) && defined(destination)]{\n    source,\n    destination,\n    "statusCode": coalesce(statusCode, 301)\n  }\n': REDIRECTS_QUERY_RESULT;
   }
 }

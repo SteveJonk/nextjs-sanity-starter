@@ -14,6 +14,7 @@ studio and it is live.
   working contact page
 - **SEO** — per-page meta title, description, OG image and `noindex`, driven
   from the CMS with sensible site-wide fallbacks
+- **Redirects** — managed in the studio, 301 by default, 302/307/308 per redirect
 - **Theming** — one `@theme` block controls every colour, font and spacing token
 - **Generated sitemap and robots.txt** — driven by the CMS, nothing to maintain
 - **Structured data** — one schema.org graph per page, checked by a script
@@ -269,6 +270,20 @@ To make the company something more specific than a generic `Organization`
 Both are absolute-URL routes, so they need `NEXT_PUBLIC_SITE_URL`; without it
 they fall back to `http://localhost:3000`, which is fine in development and
 wrong everywhere else.
+
+### Redirects
+
+**Redirects** in the studio sends an old path to a page on this site or to a
+full URL. Each one has a type: 301 (permanent, the default), 302, 307 or 308.
+A redirect wins from a page with the same path.
+
+`app/next.config.ts` reads them once per build, so they cost nothing per request
+but **a change only goes live with the next deploy**. To deploy automatically,
+create a deploy/build hook at your host (Vercel, Netlify) and add a second
+webhook in sanity.io/manage -> API -> Webhooks: the hook's URL, dataset
+`production`, trigger on create/update/delete, filter `_type == "redirect"`,
+method POST. Locally, restart `npm run dev`. If Sanity cannot be reached the
+build fails, rather than shipping without the redirects.
 
 ## Forms
 
@@ -547,7 +562,7 @@ app/
   src/lib/            site defaults, demo copy, link resolution, env,
                       json-ld (schema.org), form-fields + form-mail
   src/sanity/         client, queries, image helpers, metadata mapping,
-                      site-information fetch, generated types
+                      site-information fetch, redirects, generated types
   scripts/seed/       one file per seeded page, plus the singletons and forms
   scripts/check-jsonld.ts   assertions over the structured data
   scripts/check-form.ts     assertions over the form layout + allow-list

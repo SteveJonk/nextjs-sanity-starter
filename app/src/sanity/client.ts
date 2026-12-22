@@ -1,5 +1,7 @@
 import { createClient } from 'next-sanity';
-import { env } from '@/lib/env';
+// Relative on purpose: next.config.ts loads this file for the redirects, and
+// Next resolves `@/` wrongly in files the config imports.
+import { env } from '../lib/env';
 
 export const client = createClient({
   projectId: env.projectId,

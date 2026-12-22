@@ -206,3 +206,12 @@ export const FORM_SETTINGS_QUERY = defineQuery(`
     formText
   }
 `);
+
+/** Redirects for `next.config.ts`. 301 unless the editor picked another type. */
+export const REDIRECTS_QUERY = defineQuery(`
+  *[_type == "redirect" && defined(source) && defined(destination)]{
+    source,
+    destination,
+    "statusCode": coalesce(statusCode, 301)
+  }
+`);

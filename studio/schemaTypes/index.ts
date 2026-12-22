@@ -20,6 +20,7 @@ import {linkType} from './objects/linkType'
 import {seoType} from './objects/seoType'
 import {pageBuilderType} from './pageBuilderType'
 import {pageType} from './pageType'
+import {redirectType} from './redirectType'
 import {siteInformationType} from './siteInformationType'
 
 /**
@@ -39,6 +40,7 @@ export const schemaTypes = [
   siteInformationType,
   formType,
   formGeneralSettingsType,
+  redirectType,
   // Shared objects
   seoType,
   linkType,
